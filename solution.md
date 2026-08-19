@@ -1,0 +1,40 @@
+---
+title: "CSS 4 : Flexbox - Solution"
+show_toc: false
+parent: "CSS 4 : Flexbox"
+---
+
+## Solution du challenge
+
+```css
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+    background-color: grey;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #A306B6;
+    color: #fff;
+}
+
+nav>ul {
+    display: flex;
+    list-style: none;
+}
+
+nav>ul>li>a {
+    color: inherit;
+    text-decoration: none;
+    padding: 1rem;
+}
+```

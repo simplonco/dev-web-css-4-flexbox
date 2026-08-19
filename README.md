@@ -16,13 +16,11 @@ Faire de la mise en page en CSS peut être difficile, il existe de nombreuses fa
 
 Dans cette ressource, nous apprendrons Flexbox, une méthode permettant de créer facilement des mises en page responsive.
 
-![cat flex](images/cat-flex.jpeg)
+![](images/cat-flex.jpeg)
 
 ## Flexible Layout (Flexbox)
 
-Le modèle Flexbox est un moyen **très efficace** d'**aligner et de répartir** l'espace entre les éléments.
-
-Flexbox t'aidera à créer des **mises en page** très rapidement.
+Le modèle Flexbox est un moyen **très efficace** d'**aligner et de répartir** l'espace entre les éléments. Il t'aidera à créer des **mises en page** très rapidement.
 
 Flexbox peut être difficile au début, ce n'est pas le concept le plus simple, mais sois confiant, quand tu le comprendras et le maîtriseras correctement, tu verras que c'est un outil puissant !
 
@@ -40,8 +38,6 @@ Le **conteneur flex** contiendra des **éléments enfants** auxquels nous appliq
 Une fois que le _**display**_ d'un parent passe en `flex`, **il devient un conteneur flex!**
 
 ![Flex-container](images/flex-container.png)
-
-**Source:** [https://sharkcoder.com/layout/flexbox](https://sharkcoder.com/layout/flexbox)
 
 Dans un conteneur flex, tu peux **contrôler la façon dont les enfants sont présentés.**
 
@@ -86,7 +82,7 @@ Pour aligner les éléments sur l'axe transversal, nous pouvons utiliser les **a
 
 **Source:** [https://css-tricks.com/snippets/css/a-guide-to-flexbox/#aa-align-items](https://css-tricks.com/snippets/css/a-guide-to-flexbox/#aa-align-items)
 
-**🔬 Expérience**
+## 🔬 Expérience
 
 Essaie d'espacer les éléments horizontalement et de les centrer verticalement.
 
@@ -94,8 +90,8 @@ Le résultat devrait ressembler à ceci :
 
 ![Exercise Flexbox](images/exercise-flexbox.png)
 
-```js live
-!--- index.html
+
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -116,8 +112,9 @@ Le résultat devrait ressembler à ceci :
     </div>
   </body>
 </html>
+{% endcapture %}
 
-!--- style.css
+{% capture my_css %}
 .bloc-container {
   display: flex;
   border: 1px solid black;
@@ -137,15 +134,16 @@ Le résultat devrait ressembler à ceci :
 .bg-violetred {
   background-color: palevioletred;
 }
+{% endcapture %}
 
+{% include playground.html
+  id="demo1"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
-!--- index.js
-import "./style.css";
-```
-
----
-
-### Solution
+<details markdown="1">
+  <summary>Solution</summary>
 
 ```css
 .bloc-container {
@@ -156,6 +154,8 @@ import "./style.css";
   height: 200px;
 }
 ```
+</details>
+
 
 ## Répartir les éléments
 
@@ -164,8 +164,8 @@ Dans notre exemple, les éléments **prennent chacun une largeur de 100px.**
 
 Si nous modifions la largeur de l'élément à 100%, notre conteneur flexbox répartira les éléments sur la rangée.
 
-```js live
-!--- index.html
+
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -186,9 +186,9 @@ Si nous modifions la largeur de l'élément à 100%, notre conteneur flexbox ré
     </div>
   </body>
 </html>
+{% endcapture %}
 
-
-!--- style.css
+{% capture my_css %}
 .bloc-container {
   display: flex;
 }
@@ -206,17 +206,19 @@ Si nous modifions la largeur de l'élément à 100%, notre conteneur flexbox ré
 .bg-violetred {
   background-color: palevioletred;
 }
+{% endcapture %}
 
-!--- index.js
-import "./style.css";
-```
+{% include playground.html
+  id="demo2"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
 Donc maintenant, **en terme de ratio**, nous pourrions dire que **chaque élément prend 1 espace du conteneur flex**, n'est-ce pas ?
 
 Nous pouvons utiliser la propriété **flex** pour décider de l'espace que nous voulons donner à chaque élément sur le conteneur.
 
-```js live
-!--- index.html
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -237,8 +239,9 @@ Nous pouvons utiliser la propriété **flex** pour décider de l'espace que nous
     </div>
   </body>
 </html>
+{% endcapture %}
 
-!--- style.css
+{% capture my_css %}
 .bloc-container {
   display: flex;
   justify-content: center;
@@ -259,19 +262,21 @@ Nous pouvons utiliser la propriété **flex** pour décider de l'espace que nous
   flex: 2;
   background-color: palevioletred;
 }
+{% endcapture %}
 
-!--- index.js
-import "./style.css";
-```
+{% include playground.html
+  id="demo3"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
 Dans cet exemple, **nous avons changé la propriété flex du dernier élément pour qu'il prenne 2 espaces sur l'axe principal**. **Les autres prendront alors 1 et 1.**
 
-**🔬 Expérience**
+## 🔬 Expérience
 
 Modifie la taille des éléments suivants en utilisant la propriété flex.
 
-```js live
-!--- index.html
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -299,9 +304,9 @@ Modifie la taille des éléments suivants en utilisant la propriété flex.
     </div>
   </body>
 </html>
+{% endcapture %}
 
-
-!--- style.css
+{% capture my_css %}
 .bloc-container {
   display: flex;
   justify-content: center;
@@ -324,15 +329,17 @@ Modifie la taille des éléments suivants en utilisant la propriété flex.
 .box-4 {
   background-color: lightgray;
 }
+{% endcapture %}
 
 
-!--- index.js
-import "./style.css";
-```
+{% include playground.html
+  id="demo4"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
----
-
-### Solution
+<details markdown="1">
+  <summary>Solution</summary>
 
 ```css
 .bloc-container {
@@ -358,9 +365,11 @@ import "./style.css";
   background-color: lightgray;
 }
 ```
+</details>
 
-### À noter
+**À noter**  
 Ligne 8 : la propriété `width: 100%;` a été retirée et remplacée par `flex: 1;` indiquant aux éléments `.blocs` de prendre **un espace flexible** par défaut.
+{:.alert-info}
 
 ## Changer de direction
 
@@ -391,7 +400,7 @@ Souviens-toi que `justify-content` alignera les éléments sur l'**axe principal
 
 **Source:** [https://tympanus.net/codrops/css_reference/flexbox/](https://tympanus.net/codrops/css_reference/flexbox/)
 
-**🔬 Expérience**
+## 🔬 Expérience
 
 Modifie les éléments de manière à ce qu'ils soient **affichés dans une colonne** et qu'ils prennent **100% de la largeur**.
 Ils doivent être centrés sur l'axe principal.
@@ -400,8 +409,8 @@ Le résultat devrait ressembler à ceci.
 
 ![column exercise](images/column-exercise.png)
 
-```js live
-!--- index.html
+
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -422,9 +431,9 @@ Le résultat devrait ressembler à ceci.
     </div>
   </body>
 </html>
+{% endcapture %}
 
-
-!--- style.css
+{% capture my_css %}
 .bloc-container {
   display: flex;
   border: 1px solid black;
@@ -444,16 +453,16 @@ Le résultat devrait ressembler à ceci.
 .bg-violetred {
   background-color: palevioletred;
 }
+{% endcapture %}
 
+{% include playground.html
+  id="demo5"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
-!--- index.js
-import "./style.css";
-```
-
----
-
-### Solution
-
+<details markdown="1">
+  <summary>Solution</summary>
 ```css
 .bloc-container {
   display: flex;
@@ -469,6 +478,7 @@ import "./style.css";
   height: 100px;
 }
 ```
+</details>
 
 ## Wrap
 
@@ -486,8 +496,8 @@ Avec **wrap les éléments passeront à la ligne suivante s'ils n'ont plus assez
 
 Voyons un exemple :
 
-```js live
-!--- index.html
+
+{% capture my_html %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -516,9 +526,9 @@ Voyons un exemple :
     </div>
   </body>
 </html>
+{% endcapture %}
 
-
-!--- style.css
+{% capture my_css %}
 .wrap {
   flex-wrap: wrap;
 }
@@ -545,10 +555,13 @@ Voyons un exemple :
 .bg-violetred {
   background-color: palevioletred;
 }
+{% endcapture %}
 
-!--- index.js
-import "./style.css";
-```
+{% include playground.html
+  id="demo6"
+  initial_html=my_html
+  initial_css=my_css
+%}
 
 ## Résumé
 
@@ -563,30 +576,23 @@ import "./style.css";
 * La **propriété flex fixée sur un enfant** nous permet de **définir l'espace que nous voulons allouer à un élément**
 
 {:.alert-info}
-# Une vidéo qui résume tout ce que nous avons vu en 1 min
+**Une vidéo qui résume tout ce que nous avons vu en 1 min**
 [Voir la vidéo](https://www.youtube.com/watch?v=K74l26pE4YA)
 
-{:.alert-info}
-# Entraîne-toi
-Complète au moins 10 niveaux sur Flexbox Froggy - un jeu pour apprendre CSS Flexbox
-[Voir le jeu](https://flexboxfroggy.com/#fr)
+
+## Entraîne-toi
+Complète au moins 10 niveaux sur [Flexbox Froggy](https://flexboxfroggy.com/#fr). Un jeu pour apprendre CSS Flexbox
 
 ## Quiz
 
-```quiz
-false|||false|||true
-# Quelle propriété aligne les éléments le long de l'axe principal ?
-[x] justify-content
-[] align-items
-# Quelle propriété aligne les éléments le long de l'axe transversal ?
-[] justify-content
-[x] align-items
-# Quelle propriété change la direction du conteneur flex ?
-[] flex-wrap
-[x] flex-direction
-```
 
-## Challenge
+{% capture quiz_data %}
+[{"question":"Quelle propriété aligne les éléments le long de l'axe principal ?","options":["justify-content","align-items","flex-direction","flex-wrap"],"correct":0}, {"question":"Quelle propriété aligne les éléments le long de l'axe transversal ?","options":["justify-content","align-items","flex-direction","flex-wrap"],"correct":1}, 
+{"question":"Quelle propriété change la direction du conteneur flex ?","options":["flex-wrap","flex-direction","justify-content","align-items"],"correct":1}]
+{% endcapture %}
+{% include quiz.html data=quiz_data %}
+
+## 🎯 Challenge
 
 À partir du code HTML suivant :
 
@@ -626,39 +632,4 @@ Essaie de reproduire la mise en forme de cette barre de navigation en utilisant 
 
 ---
 
-### Solution
-
-Une solution possible.
-
-```css
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    line-height: 1.5;
-    background-color: grey;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background-color: #A306B6;
-    color: #fff;
-}
-
-nav>ul {
-    display: flex;
-    list-style: none;
-}
-
-nav>ul>li>a {
-    color: inherit;
-    text-decoration: none;
-    padding: 1rem;
-}
-```
+[Voir la solution](solution){:.alert-info}
